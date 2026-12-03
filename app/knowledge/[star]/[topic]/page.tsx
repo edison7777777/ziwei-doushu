@@ -99,45 +99,45 @@ export default async function KnowledgePage({ params }: { params: Promise<{ star
   };
 
   return (
-    <div style={{ background: 'var(--bg-page)', minHeight: '100vh' }}>
+    <div style={{ background: 'var(--paper)', minHeight: '100vh' }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* 顶栏 */}
       <div className="px-6 py-4 flex items-center justify-between"
-        style={{ borderBottom: '1px solid rgba(184,146,42,0.15)', background: 'var(--bg-page)' }}>
-        <Link href="/" style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.3em', textDecoration: 'none' }}>
+        style={{ borderBottom: '1px solid rgba(184,146,42,0.15)', background: 'var(--paper)' }}>
+        <Link href="/" style={{ fontSize: '12px', color: 'var(--accent)', letterSpacing: '0.3em', textDecoration: 'none' }}>
           ← 首页
         </Link>
-        <div style={{ fontSize: '12px', color: 'var(--tx-3)', letterSpacing: '0.2em' }}>
+        <div style={{ fontSize: '12px', color: 'var(--ink-3)', letterSpacing: '0.2em' }}>
           倪师方法论 · 知识库
         </div>
-        <Link href="/chart" style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.2em', textDecoration: 'none' }}>
+        <Link href="/chart" style={{ fontSize: '12px', color: 'var(--accent)', letterSpacing: '0.2em', textDecoration: 'none' }}>
           起盘 →
         </Link>
       </div>
 
       <article className="max-w-3xl mx-auto px-6 py-12">
         {/* 面包屑 */}
-        <nav style={{ fontSize: '11px', color: 'var(--tx-3)', letterSpacing: '0.1em', marginBottom: '16px' }}>
-          <Link href="/" style={{ color: 'var(--tx-3)', textDecoration: 'none' }}>首页</Link>
+        <nav style={{ fontSize: '11px', color: 'var(--ink-3)', letterSpacing: '0.1em', marginBottom: '16px' }}>
+          <Link href="/" style={{ color: 'var(--ink-3)', textDecoration: 'none' }}>首页</Link>
           <span style={{ margin: '0 8px' }}>/</span>
-          <Link href="/knowledge" style={{ color: 'var(--tx-3)', textDecoration: 'none' }}>知识库</Link>
+          <Link href="/knowledge" style={{ color: 'var(--ink-3)', textDecoration: 'none' }}>知识库</Link>
           <span style={{ margin: '0 8px' }}>/</span>
           <span>{star}</span>
           <span style={{ margin: '0 8px' }}>·</span>
-          <span style={{ color: 'var(--ac)' }}>{data.palaceName}宫</span>
+          <span style={{ color: 'var(--accent)' }}>{data.palaceName}宫</span>
         </nav>
 
         {/* 标题区 */}
         <header style={{ marginBottom: '36px' }}>
-          <div style={{ fontSize: '11px', color: 'var(--tx-3)', letterSpacing: '0.25em', marginBottom: '8px' }}>
+          <div style={{ fontSize: '11px', color: 'var(--ink-3)', letterSpacing: '0.25em', marginBottom: '8px' }}>
             {data.topicLabel} · 倪海厦体系详解
           </div>
-          <h1 style={{ fontSize: 'clamp(28px, 5vw, 44px)', fontWeight: 700, color: 'var(--tx-0)', letterSpacing: '0.1em', lineHeight: 1.2 }}>
+          <h1 style={{ fontSize: 'clamp(28px, 5vw, 44px)', fontWeight: 700, color: 'var(--ink)', letterSpacing: '0.1em', lineHeight: 1.2 }}>
             {star}入{data.palaceName}宫
           </h1>
           {STAR_BRIEF_SEO[star] && (
-            <p style={{ fontSize: '13px', color: 'var(--tx-2)', marginTop: '14px', lineHeight: 1.8 }}>
+            <p style={{ fontSize: '13px', color: 'var(--ink-2)', marginTop: '14px', lineHeight: 1.8 }}>
               {STAR_BRIEF_SEO[star]}
             </p>
           )}
@@ -146,7 +146,7 @@ export default async function KnowledgePage({ params }: { params: Promise<{ star
         {/* 内容 4 段 */}
         {data.parsed.dingdiao && (
           <Section title="一句话定调" gradient>
-            <p style={{ fontSize: '17px', color: 'var(--tx-0)', lineHeight: 1.9, fontWeight: 500, letterSpacing: '0.04em' }}>
+            <p style={{ fontSize: '17px', color: 'var(--ink)', lineHeight: 1.9, fontWeight: 500, letterSpacing: '0.04em' }}>
               {data.parsed.dingdiao}
             </p>
           </Section>
@@ -154,7 +154,7 @@ export default async function KnowledgePage({ params }: { params: Promise<{ star
 
         {data.parsed.lundian && (
           <Section title="核心论断">
-            <div style={{ fontSize: '15px', color: 'var(--tx-0)', lineHeight: 2, letterSpacing: '0.02em', whiteSpace: 'pre-wrap' }}>
+            <div style={{ fontSize: '15px', color: 'var(--ink)', lineHeight: 2, letterSpacing: '0.02em', whiteSpace: 'pre-wrap' }}>
               {data.parsed.lundian}
             </div>
           </Section>
@@ -162,7 +162,7 @@ export default async function KnowledgePage({ params }: { params: Promise<{ star
 
         {data.parsed.yiju && (
           <Section title="命盘依据">
-            <div style={{ fontSize: '14px', color: 'var(--tx-0)', lineHeight: 2, letterSpacing: '0.02em', whiteSpace: 'pre-wrap' }}>
+            <div style={{ fontSize: '14px', color: 'var(--ink)', lineHeight: 2, letterSpacing: '0.02em', whiteSpace: 'pre-wrap' }}>
               {data.parsed.yiju}
             </div>
           </Section>
@@ -170,7 +170,7 @@ export default async function KnowledgePage({ params }: { params: Promise<{ star
 
         {data.parsed.chuchu && (
           <Section title="经典出处" minimal>
-            <div style={{ fontSize: '13px', color: 'var(--tx-2)', lineHeight: 2, letterSpacing: '0.02em', whiteSpace: 'pre-wrap' }}>
+            <div style={{ fontSize: '13px', color: 'var(--ink-2)', lineHeight: 2, letterSpacing: '0.02em', whiteSpace: 'pre-wrap' }}>
               {data.parsed.chuchu}
             </div>
           </Section>
@@ -185,10 +185,10 @@ export default async function KnowledgePage({ params }: { params: Promise<{ star
           border: '1px solid rgba(184,146,42,0.3)',
           textAlign: 'center',
         }}>
-          <div style={{ fontSize: '14px', color: 'var(--tx-0)', fontWeight: 600, letterSpacing: '0.1em', marginBottom: '6px' }}>
+          <div style={{ fontSize: '14px', color: 'var(--ink)', fontWeight: 600, letterSpacing: '0.1em', marginBottom: '6px' }}>
             想看你自己命盘的{data.topicLabel}？
           </div>
-          <div style={{ fontSize: '12px', color: 'var(--tx-2)', marginBottom: '16px' }}>
+          <div style={{ fontSize: '12px', color: 'var(--ink-2)', marginBottom: '16px' }}>
             输入生辰起盘 · 倪师正宗解读 · AI 答疑伴学
           </div>
           <Link href="/chart" style={{
@@ -219,10 +219,10 @@ export default async function KnowledgePage({ params }: { params: Promise<{ star
                   style={{
                     fontSize: '12px',
                     padding: '6px 12px',
-                    background: 'var(--bg-card)',
+                    background: 'var(--paper)',
                     border: '1px solid rgba(184,146,42,0.25)',
                     borderRadius: '999px',
-                    color: 'var(--tx-2)',
+                    color: 'var(--ink-2)',
                     textDecoration: 'none',
                   }}
                 >
@@ -243,10 +243,10 @@ export default async function KnowledgePage({ params }: { params: Promise<{ star
                 style={{
                   fontSize: '12px',
                   padding: '6px 12px',
-                  background: 'var(--bg-card)',
+                  background: 'var(--paper)',
                   border: '1px solid rgba(184,146,42,0.25)',
                   borderRadius: '999px',
-                  color: 'var(--tx-2)',
+                  color: 'var(--ink-2)',
                   textDecoration: 'none',
                 }}
               >
@@ -265,17 +265,17 @@ export default async function KnowledgePage({ params }: { params: Promise<{ star
           borderRadius: '10px',
           textAlign: 'center',
         }}>
-          <div style={{ fontSize: '11px', color: 'var(--ac-dim)', letterSpacing: '0.15em', marginBottom: '6px' }}>
+          <div style={{ fontSize: '11px', color: 'var(--accent)', letterSpacing: '0.15em', marginBottom: '6px' }}>
             想读原典？
           </div>
-          <Link href="/library" style={{ fontSize: '13px', color: 'var(--ac)', fontWeight: 500, letterSpacing: '0.1em', textDecoration: 'none' }}>
+          <Link href="/library" style={{ fontSize: '13px', color: 'var(--accent)', fontWeight: 500, letterSpacing: '0.1em', textDecoration: 'none' }}>
             📜 查阅古籍原典库 — 紫微斗数全集 / 全书 / 骨髓赋 →
           </Link>
         </div>
       </article>
 
       {/* 页脚 */}
-      <footer style={{ borderTop: '1px solid rgba(184,146,42,0.15)', padding: '20px 24px', textAlign: 'center', fontSize: '11px', color: 'var(--tx-3)', letterSpacing: '0.1em' }}>
+      <footer style={{ borderTop: '1px solid rgba(184,146,42,0.15)', padding: '20px 24px', textAlign: 'center', fontSize: '11px', color: 'var(--ink-3)', letterSpacing: '0.1em' }}>
         <div style={{ marginBottom: '6px' }}>紫微研究 · 基于倪海厦正宗体系 · 仅供学习参考</div>
         <div style={{ opacity: 0.85 }}>本平台不构成任何医疗、投资、法律或重大决策建议</div>
       </footer>
@@ -291,12 +291,12 @@ function Section({ title, children, gradient, minimal }: { title: string; childr
         alignItems: 'center',
         gap: '8px',
         fontSize: '13px',
-        color: 'var(--ac)',
+        color: 'var(--accent)',
         fontWeight: 600,
         letterSpacing: '0.2em',
         marginBottom: '12px',
       }}>
-        <span style={{ width: '4px', height: '14px', background: 'var(--ac)', borderRadius: '2px' }} />
+        <span style={{ width: '4px', height: '14px', background: 'var(--accent)', borderRadius: '2px' }} />
         {title}
       </h2>
       <div style={{

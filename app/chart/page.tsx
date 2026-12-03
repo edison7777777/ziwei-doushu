@@ -1,63 +1,66 @@
-'use client';
-import { useState } from 'react';
-import BirthForm from '@/components/BirthForm';
-import ChartBoard from '@/components/ChartBoard';
-import InsightPanel from '@/components/InsightPanel';
-import { generateChart } from '@/lib/ziwei/algorithm';
-import type { BirthInfo, ZiweiChart, Palace } from '@/lib/ziwei/types';
+import type { Metadata } from 'next';
+import Masthead from '@/components/f3/Masthead';
+import Colophon from '@/components/f3/Colophon';
+import ChartView from '@/components/ChartView';
+import PaidEntryLinks from '@/components/paid/PaidEntryLinks';
+import ChartEntry from './ChartEntry';
+import { chartFromQuery, firstParam } from '@/lib/ziwei/chart-from-query';
+import type { ChartLayer } from '@/lib/ziwei/display';
+
+export const metadata: Metadata = {
+  title: '排盘 · 紫微斗数',
+  description: '输入公历生日、出生时间与城市，按真太阳时校正后排出紫微斗数命盘，可切换本命、大限、流年。',
+  alternates: { canonical: '/chart' },
+};
+
+type SearchParams = Record<string, string | string[] | undefined>;
 
 /**
- * 命盘页 —— 开源版「排盘引擎 Demo」
+ * 命盘页 —— 开源排盘引擎的 F3 活字排版界面
  *
- * 这是一个最小可运行示例：用本仓库的排盘引擎 generateChart() 配合基础 UI
- * 组件，渲染一张完整紫微命盘 + 基础解读，并支持本命 / 大限 / 流年切换。
- *
- * 说明：线上商业版的完整交互界面（重设计的新 UI、AI 流式解读、合盘、分享
- * 卡片等）不在开源范围内；但排盘内核——安星算法、四化、格局识别、古籍库——
- * 完全开放（见 lib/ziwei/*），可自由二次开发出你自己的界面。
+ * 无参数：起盘表单；带起盘参数（与分享链接同一格式）：服务端用 generateChart() 实算命盘，
+ * 交互（选宫、本命/大限/流年切换）在客户端完成。排盘内核见 lib/ziwei/*。
  */
-export default function ChartPage() {
-  const [chart, setChart] = useState<ZiweiChart | null>(null);
-  const [selectedPalace, setSelectedPalace] = useState<Palace | null>(null);
+export default async function ChartPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
+  const params = await searchParams;
+  const result = chartFromQuery(params);
 
-  // ── 未起盘：展示出生信息表单 ──
-  if (!chart) {
+  if (!result) {
+    const invalid = !!firstParam(params.y);
     return (
-      <main style={{ maxWidth: 720, margin: '0 auto', padding: '48px 20px' }}>
-        <h1 style={{ fontSize: 28, fontWeight: 700, marginBottom: 8 }}>紫微斗数排盘</h1>
-        <p style={{ color: '#888', marginBottom: 32, fontSize: 14, lineHeight: 1.7 }}>
-          输入出生年月日时，开源排盘引擎即时生成命盘。
-          <br />
-          （本页为引擎 Demo，完整商业版界面不在开源范围；排盘内核完全开放。）
-        </p>
-        <BirthForm onSubmit={(info: BirthInfo) => setChart(generateChart(info))} />
-      </main>
+      <div className="f3">
+        <Masthead active="chart" />
+        <main className="wrap">
+          <ChartEntry invalid={invalid} />
+        </main>
+        <Colophon notes={false} />
+      </div>
     );
   }
 
-  // ── 已起盘：命盘 + 解读 ──
-  return (
-    <main style={{ maxWidth: 1280, margin: '0 auto', padding: '24px 16px' }}>
-      <button
-        type="button"
-        onClick={() => { setChart(null); setSelectedPalace(null); }}
-        style={{
-          marginBottom: 16, padding: '6px 14px', cursor: 'pointer',
-          border: '1px solid #ccc', borderRadius: 8, background: 'transparent',
-        }}
-      >
-        ← 重新起盘
-      </button>
+  const v = firstParam(params.v);
+  const layer: ChartLayer = v === 'dx' || v === 'ln' ? v : 'ben';
+  const b = Number(firstParam(params.b));
+  const yr = Number(firstParam(params.yr));
+  const thisYear = new Date().getFullYear();
 
-      <div
-        className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)]"
-        style={{
-          gap: 20, marginTop: 16, alignItems: 'start',
-        }}
-      >
-        <ChartBoard chart={chart} onPalaceSelect={setSelectedPalace} />
-        <InsightPanel chart={chart} selectedPalace={selectedPalace} />
-      </div>
-    </main>
+  return (
+    <div className="f3">
+      <Masthead active="chart" />
+      <main className="wrap">
+        <ChartView
+          chart={result.chart}
+          headline={result.headline}
+          subline={result.subline}
+          solarLine={result.solarLine}
+          query={result.query}
+          initialLayer={layer === 'dx' && result.chart.currentDaXianIndex < 0 ? 'ben' : layer}
+          initialBranch={Number.isInteger(b) && b >= 0 && b < 12 ? b : undefined}
+          initialYear={Number.isInteger(yr) && yr >= 1900 && yr <= 2200 ? yr : thisYear}
+        />
+        <PaidEntryLinks info={result.chart.birthInfo} />
+      </main>
+      <Colophon />
+    </div>
   );
 }

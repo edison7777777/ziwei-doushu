@@ -21,6 +21,8 @@ declare module 'lunar-javascript' {
     getYear(): number;
     getMonth(): number;
     getDay(): number;
+    /** 往后（负数往前）推 days 天 */
+    next(days: number): Solar;
   }
 
   /** 农历月信息(2026-06-10 补:闰月大小月边界 clamp 用) */

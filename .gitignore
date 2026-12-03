@@ -7,3 +7,6 @@ dist/
 *.tsbuildinfo
 .DS_Store
 node_modules
+
+# 本地计费 / 付费内容存储（FileBillingStore）
+.data/
