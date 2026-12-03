@@ -198,6 +198,8 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
               输入公历生日、出生时间与城市，按真太阳时校正后排盘。本页{personal ? '按你给的生辰' : '按此刻北京时间'}起盘：{form.year}-{form.month}-{form.day} {form.unknownTime ? '时辰不详' : `${form.clockHour.padStart(2, '0')}:${form.clockMinute.padStart(2, '0')}`}{place ? ` ${place}` : ''} {genderZao(form.gender)}，由本仓库 <span className="num">lib/ziwei/algorithm.ts</span> 实算。
             </p>
             <div className="more">
+              <Link href="/liunian/2027">2027 流年报告</Link>
+              <Link href="/mingshu">个人命书</Link>
               <Link href="/heming">合盘</Link>
               <Link href="/knowledge">命理百科</Link>
               <Link href="/library">古籍库</Link>

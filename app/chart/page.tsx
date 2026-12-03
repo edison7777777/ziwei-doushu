@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Masthead from '@/components/f3/Masthead';
 import Colophon from '@/components/f3/Colophon';
 import ChartView from '@/components/ChartView';
+import PaidEntryLinks from '@/components/paid/PaidEntryLinks';
 import ChartEntry from './ChartEntry';
 import { chartFromQuery, firstParam } from '@/lib/ziwei/chart-from-query';
 import type { ChartLayer } from '@/lib/ziwei/display';
@@ -57,6 +58,7 @@ export default async function ChartPage({ searchParams }: { searchParams: Promis
           initialBranch={Number.isInteger(b) && b >= 0 && b < 12 ? b : undefined}
           initialYear={Number.isInteger(yr) && yr >= 1900 && yr <= 2200 ? yr : thisYear}
         />
+        <PaidEntryLinks info={result.chart.birthInfo} />
       </main>
       <Colophon />
     </div>
