@@ -32,16 +32,16 @@ export default async function ChapterPage({ params }: { params: Promise<{ book: 
   const nextIdx = chapterIdx + 1;
 
   return (
-    <div style={{ background: 'var(--bg-page)', minHeight: '100vh' }}>
+    <div style={{ background: 'var(--paper)', minHeight: '100vh' }}>
       <div className="px-6 py-4 flex items-center justify-between"
-        style={{ borderBottom: '1px solid rgba(184,146,42,0.15)', background: 'var(--bg-page)' }}>
-        <Link href={`/library/${book.slug}`} style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.3em', textDecoration: 'none' }}>
+        style={{ borderBottom: '1px solid rgba(184,146,42,0.15)', background: 'var(--paper)' }}>
+        <Link href={`/library/${book.slug}`} style={{ fontSize: '12px', color: 'var(--accent)', letterSpacing: '0.3em', textDecoration: 'none' }}>
           ← 《{book.title}》目录
         </Link>
-        <div style={{ fontSize: '12px', color: 'var(--tx-3)', letterSpacing: '0.15em' }}>
+        <div style={{ fontSize: '12px', color: 'var(--ink-3)', letterSpacing: '0.15em' }}>
           {chapter.title}
         </div>
-        <Link href="/library" style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.2em', textDecoration: 'none' }}>
+        <Link href="/library" style={{ fontSize: '12px', color: 'var(--accent)', letterSpacing: '0.2em', textDecoration: 'none' }}>
           古籍库 →
         </Link>
       </div>
@@ -49,21 +49,21 @@ export default async function ChapterPage({ params }: { params: Promise<{ book: 
       <article className="max-w-3xl mx-auto px-6 py-12">
         {/* 标题 */}
         <div className="text-center mb-10">
-          <div style={{ fontSize: '11px', color: 'var(--tx-3)', letterSpacing: '0.25em', marginBottom: '8px' }}>
+          <div style={{ fontSize: '11px', color: 'var(--ink-3)', letterSpacing: '0.25em', marginBottom: '8px' }}>
             《{book.title}》· {book.dynasty}
           </div>
-          <h1 style={{ fontSize: 'clamp(24px, 3.5vw, 36px)', fontWeight: 700, color: 'var(--tx-0)', letterSpacing: '0.15em', marginBottom: '8px' }}>
+          <h1 style={{ fontSize: 'clamp(24px, 3.5vw, 36px)', fontWeight: 700, color: 'var(--ink)', letterSpacing: '0.15em', marginBottom: '8px' }}>
             {chapter.title}
           </h1>
           {chapter.subtitle && (
-            <div style={{ fontSize: '13px', color: 'var(--tx-2)', letterSpacing: '0.1em' }}>
+            <div style={{ fontSize: '13px', color: 'var(--ink-2)', letterSpacing: '0.1em' }}>
               {chapter.subtitle}
             </div>
           )}
         </div>
 
         {/* 段落 */}
-        <div style={{ background: 'var(--bg-card)', borderRadius: '14px', border: '1px solid rgba(184,146,42,0.2)', padding: '32px 28px' }}>
+        <div style={{ background: 'var(--paper)', borderRadius: '14px', border: '1px solid rgba(184,146,42,0.2)', padding: '32px 28px' }}>
           {chapter.paragraphs.map((p, i) => (
             <div
               key={p.id}
@@ -82,7 +82,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ book: 
               }}>
                 <span style={{
                   fontSize: '11px',
-                  color: 'var(--ac)',
+                  color: 'var(--accent)',
                   fontWeight: 600,
                   letterSpacing: '0.1em',
                   minWidth: '24px',
@@ -92,7 +92,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ book: 
                 <p style={{
                   flex: 1,
                   fontSize: '16px',
-                  color: 'var(--tx-0)',
+                  color: 'var(--ink)',
                   lineHeight: 2,
                   letterSpacing: '0.04em',
                   fontFamily: '"PingFang SC", "Hiragino Sans GB", serif',
@@ -108,10 +108,10 @@ export default async function ChapterPage({ params }: { params: Promise<{ book: 
                   background: 'rgba(184,146,42,0.05)',
                   borderRadius: '6px',
                   fontSize: '13px',
-                  color: 'var(--tx-2)',
+                  color: 'var(--ink-2)',
                   lineHeight: 1.8,
                 }}>
-                  <span style={{ fontSize: '10px', color: 'var(--ac)', marginRight: '6px' }}>白话</span>
+                  <span style={{ fontSize: '10px', color: 'var(--accent)', marginRight: '6px' }}>白话</span>
                   {p.translation}
                 </div>
               )}
@@ -123,10 +123,10 @@ export default async function ChapterPage({ params }: { params: Promise<{ book: 
                   background: 'rgba(196,90,45,0.05)',
                   borderRadius: '6px',
                   fontSize: '13px',
-                  color: 'var(--tx-2)',
+                  color: 'var(--ink-2)',
                   lineHeight: 1.8,
                 }}>
-                  <span style={{ fontSize: '10px', color: 'var(--ji)', marginRight: '6px' }}>倪师注</span>
+                  <span style={{ fontSize: '10px', color: 'var(--accent)', marginRight: '6px' }}>倪师注</span>
                   {p.niNote}
                 </div>
               )}
@@ -142,14 +142,14 @@ export default async function ChapterPage({ params }: { params: Promise<{ book: 
               style={{
                 flex: 1,
                 padding: '14px 18px',
-                background: 'var(--bg-card)',
+                background: 'var(--paper)',
                 border: '1px solid rgba(184,146,42,0.2)',
                 borderRadius: '10px',
                 textDecoration: 'none',
-                color: 'var(--tx-0)',
+                color: 'var(--ink)',
               }}
             >
-              <div style={{ fontSize: '10px', color: 'var(--tx-3)', letterSpacing: '0.2em', marginBottom: '2px' }}>← 上一章</div>
+              <div style={{ fontSize: '10px', color: 'var(--ink-3)', letterSpacing: '0.2em', marginBottom: '2px' }}>← 上一章</div>
               <div style={{ fontSize: '13px', fontWeight: 500 }}>{book.chapters[prevIdx].title}</div>
             </Link>
           ) : <div style={{ flex: 1 }} />}
@@ -159,15 +159,15 @@ export default async function ChapterPage({ params }: { params: Promise<{ book: 
               style={{
                 flex: 1,
                 padding: '14px 18px',
-                background: 'var(--bg-card)',
+                background: 'var(--paper)',
                 border: '1px solid rgba(184,146,42,0.2)',
                 borderRadius: '10px',
                 textDecoration: 'none',
-                color: 'var(--tx-0)',
+                color: 'var(--ink)',
                 textAlign: 'right',
               }}
             >
-              <div style={{ fontSize: '10px', color: 'var(--tx-3)', letterSpacing: '0.2em', marginBottom: '2px' }}>下一章 →</div>
+              <div style={{ fontSize: '10px', color: 'var(--ink-3)', letterSpacing: '0.2em', marginBottom: '2px' }}>下一章 →</div>
               <div style={{ fontSize: '13px', fontWeight: 500 }}>{book.chapters[nextIdx].title}</div>
             </Link>
           ) : <div style={{ flex: 1 }} />}

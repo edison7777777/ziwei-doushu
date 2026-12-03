@@ -27,7 +27,7 @@ export default function LibrarySearch() {
       display: 'flex',
       gap: '8px',
       padding: '6px',
-      background: 'var(--bg-card)',
+      background: 'var(--paper)',
       border: '1px solid rgba(184,146,42,0.3)',
       borderRadius: '12px',
       boxShadow: '0 4px 16px rgba(184,146,42,0.08)',
@@ -43,7 +43,7 @@ export default function LibrarySearch() {
           border: 'none',
           outline: 'none',
           fontSize: '14px',
-          color: 'var(--tx-0)',
+          color: 'var(--ink)',
           background: 'transparent',
         }}
       />
