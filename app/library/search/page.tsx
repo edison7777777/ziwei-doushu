@@ -15,49 +15,49 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const hits = q ? searchClassics(q, 50) : [];
 
   return (
-    <div style={{ background: 'var(--bg-page)', minHeight: '100vh' }}>
+    <div style={{ background: 'var(--paper)', minHeight: '100vh' }}>
       <div className="px-6 py-4 flex items-center justify-between"
-        style={{ borderBottom: '1px solid rgba(184,146,42,0.15)', background: 'var(--bg-page)' }}>
-        <Link href="/library" style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.3em', textDecoration: 'none' }}>
+        style={{ borderBottom: '1px solid rgba(184,146,42,0.15)', background: 'var(--paper)' }}>
+        <Link href="/library" style={{ fontSize: '12px', color: 'var(--accent)', letterSpacing: '0.3em', textDecoration: 'none' }}>
           ← 古籍库
         </Link>
-        <div style={{ fontSize: '12px', color: 'var(--tx-3)', letterSpacing: '0.2em' }}>
+        <div style={{ fontSize: '12px', color: 'var(--ink-3)', letterSpacing: '0.2em' }}>
           搜索结果
         </div>
-        <Link href="/" style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.2em', textDecoration: 'none' }}>
+        <Link href="/" style={{ fontSize: '12px', color: 'var(--accent)', letterSpacing: '0.2em', textDecoration: 'none' }}>
           首页 →
         </Link>
       </div>
 
       <div className="max-w-3xl mx-auto px-6 py-12">
         <div className="text-center mb-10">
-          <div style={{ fontSize: '13px', color: 'var(--tx-3)', letterSpacing: '0.15em', marginBottom: '4px' }}>
+          <div style={{ fontSize: '13px', color: 'var(--ink-3)', letterSpacing: '0.15em', marginBottom: '4px' }}>
             搜索关键词
           </div>
-          <h1 style={{ fontSize: 'clamp(22px, 3.5vw, 32px)', fontWeight: 700, color: 'var(--tx-0)', letterSpacing: '0.1em' }}>
+          <h1 style={{ fontSize: 'clamp(22px, 3.5vw, 32px)', fontWeight: 700, color: 'var(--ink)', letterSpacing: '0.1em' }}>
             「{q || '（空）'}」
           </h1>
-          <div style={{ fontSize: '12px', color: 'var(--tx-3)', marginTop: '8px' }}>
-            共找到 <strong style={{ color: 'var(--ac)' }}>{hits.length}</strong> 条古籍原文匹配
+          <div style={{ fontSize: '12px', color: 'var(--ink-3)', marginTop: '8px' }}>
+            共找到 <strong style={{ color: 'var(--accent)' }}>{hits.length}</strong> 条古籍原文匹配
           </div>
         </div>
 
         {hits.length === 0 ? (
           <div style={{
-            background: 'var(--bg-card)',
+            background: 'var(--paper)',
             padding: '40px 20px',
             borderRadius: '12px',
             textAlign: 'center',
-            color: 'var(--tx-2)',
+            color: 'var(--ink-2)',
             border: '1px solid rgba(184,146,42,0.15)',
           }}>
             <div style={{ fontSize: '40px', marginBottom: '12px', opacity: 0.4 }}>📜</div>
             {q ? (
               <>
                 <div style={{ fontSize: '14px', marginBottom: '6px' }}>暂未在已收录古籍中找到这个关键词</div>
-                <div style={{ fontSize: '11px', color: 'var(--tx-3)', lineHeight: 1.7 }}>
+                <div style={{ fontSize: '11px', color: 'var(--ink-3)', lineHeight: 1.7 }}>
                   我们持续补充内容中。可尝试搜索：<br />
-                  <span style={{ color: 'var(--ac)' }}>七杀朝斗 / 双禄朝垣 / 化忌 / 紫微 / 命宫 / 机月同梁</span>
+                  <span style={{ color: 'var(--accent)' }}>七杀朝斗 / 双禄朝垣 / 化忌 / 紫微 / 命宫 / 机月同梁</span>
                 </div>
               </>
             ) : (
@@ -75,7 +75,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
                   href={`/library/${hit.bookSlug}/${chapterIdx}#${hit.paragraphId}`}
                   style={{
                     display: 'block',
-                    background: 'var(--bg-card)',
+                    background: 'var(--paper)',
                     padding: '16px 20px',
                     borderRadius: '10px',
                     border: '1px solid rgba(184,146,42,0.18)',
@@ -89,18 +89,18 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
                     alignItems: 'center',
                     gap: '8px',
                     fontSize: '11px',
-                    color: 'var(--tx-3)',
+                    color: 'var(--ink-3)',
                     marginBottom: '8px',
                     letterSpacing: '0.1em',
                   }}>
-                    <span style={{ color: 'var(--ac)', fontWeight: 600 }}>《{hit.bookTitle}》</span>
+                    <span style={{ color: 'var(--accent)', fontWeight: 600 }}>《{hit.bookTitle}》</span>
                     <span style={{ opacity: 0.5 }}>·</span>
                     <span>{hit.chapterTitle}</span>
                   </div>
                   <div
                     style={{
                       fontSize: '14px',
-                      color: 'var(--tx-0)',
+                      color: 'var(--ink)',
                       lineHeight: 1.9,
                       letterSpacing: '0.02em',
                     }}
