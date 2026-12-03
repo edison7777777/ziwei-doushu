@@ -20,7 +20,7 @@
 .root :where(button) { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 .root *, .root *::before, .root *::after { box-sizing: border-box; }
 
-.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .num { font-family: var(--font-num); font-variant-numeric: lining-nums; }
 .fn { font-family: var(--font-num); font-size: 0.5em; font-weight: 700; vertical-align: super; line-height: 0; margin-left: 0.08em; color: var(--accent); }
 
@@ -88,16 +88,17 @@
 .price { font-family: var(--font-num); font-size: 72px; font-weight: 900; line-height: .9; text-align: right; }
 .price small { display: block; font-family: var(--font-serif); font-size: 13px; font-weight: 400; margin-top: 8px; color: rgba(243,240,232,.7); }
 .wallActions { grid-column: 1 / -1; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; border-top: 1px solid rgba(243,240,232,.3); padding-top: 18px; }
-.btnBlue { display: inline-flex; align-items: center; justify-content: center; background: var(--accent); color: var(--on-accent); font-size: 18px; font-weight: 900; letter-spacing: .1em; height: 56px; padding: 0 40px; }
-.btnBlue:hover:not(:disabled) { background: #14318a; }
-.btnBlue:disabled, .btnInk:disabled { opacity: .55; cursor: wait; }
-.btnGhost { display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border: 1px solid currentColor !important; font-size: 14px; }
+/* 按钮都挂在 .root 下：F3 全局的 .f3 button / .f3 a（0,1,1）会清掉背景、内边距与字色，必须更高特异性 */
+.root .btnBlue { display: inline-flex; align-items: center; justify-content: center; background: var(--accent); color: var(--on-accent); font-size: 18px; font-weight: 900; letter-spacing: .1em; height: 56px; padding: 0 40px; }
+.root .btnBlue:hover:not(:disabled) { background: #14318a; }
+.root .btnBlue:disabled, .root .btnInk:disabled { opacity: .55; cursor: wait; }
+.root .btnGhost { display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border: 1px solid currentColor !important; font-size: 14px; }
 .wallNote { font-size: 13px; color: rgba(243,240,232,.72); }
 .wallErr { font-size: 14px; color: #fff; background: rgba(255,255,255,.12); padding: 6px 10px; }
 @media (max-width: 760px) {
   .wall { grid-template-columns: minmax(0, 1fr); padding: 24px 18px; }
   .price { text-align: left; font-size: 56px; }
-  .btnBlue { width: 100%; }
+  .root .btnBlue { width: 100%; }
 }
 
 /* 关键月份 / 四个面向 */
@@ -150,11 +151,11 @@
 .mockTag { display: inline-block; font-size: 11px; border: 1px solid var(--ink); padding: 2px 6px; letter-spacing: .08em; margin-left: 8px; }
 
 /* 出生信息表单区 */
-.gate { padding: 34px 0 48px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 40px; align-items: start; }
+.gate { padding-top: 34px; padding-bottom: 48px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 40px; align-items: start; }
 .gate h2 { font-size: clamp(30px, 4vw, 52px); font-weight: 900; line-height: 1.15; margin: 0; }
 .gate p { color: var(--ink-2); font-size: 15px; margin: 14px 0 0; }
 .gateForm { min-width: 0; }
-@media (max-width: 900px) { .gate { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 22px 0 32px; } }
+@media (max-width: 900px) { .gate { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 22px; padding-bottom: 32px; } }
 
 .status { padding: 60px 0; font-size: 16px; color: var(--ink-2); }
 .err { padding: 12px 14px; border: 1.5px solid var(--ink); background: var(--paper-2); margin: 20px 0; font-size: 15px; }
@@ -182,8 +183,8 @@
 .tocRow span { font-size: 13px; color: var(--ink-3); margin-left: 10px; }
 .tocRow em { font-style: normal; font-size: 13px; color: var(--ink-3); }
 .tocRow.off b, .tocRow.off .no { color: var(--ink-3); }
-.btnInk { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--ink); color: var(--paper); font-size: 19px; font-weight: 900; letter-spacing: .12em; height: 60px; padding: 0 48px; }
-.btnInk:hover:not(:disabled) { background: var(--accent); }
+.root .btnInk { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--ink); color: var(--paper); font-size: 19px; font-weight: 900; letter-spacing: .12em; height: 60px; padding: 0 48px; }
+.root .btnInk:hover:not(:disabled) { background: var(--accent); }
 .buy { margin-top: 26px; display: grid; gap: 12px; }
 .buyRow { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
 .buyPrice { font-family: var(--font-num); font-size: 44px; font-weight: 900; line-height: 1; }
@@ -195,5 +196,5 @@
   .coverHero { font-size: 56px; }
   .coverFoot .num { font-size: 84px; }
   .toc h2 { font-size: 40px; }
-  .btnInk { width: 100%; padding: 0; }
+  .root .btnInk { width: 100%; padding: 0; }
 }
